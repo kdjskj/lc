@@ -5,6 +5,7 @@ use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\ProductController;
 use App\Http\Controllers\Frontend\CartController;
 use App\Http\Controllers\Frontend\CheckoutController;
+use App\Http\Controllers\AffiliateController;
 
 /*
 |--------------------------------------------------------------------------
@@ -28,5 +29,10 @@ Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.s
 Route::get('/checkout/sucesso/{order}', [CheckoutController::class, 'success'])->name('checkout.success');
 Route::get('/api/delivery-fee', [CheckoutController::class, 'getDeliveryFee'])->name('api.delivery-fee');
 
+// Programa de Afiliados
+Route::get('/afiliados', [AffiliateController::class, 'index'])->name('affiliate.index')->middleware('auth');
+Route::get('/afiliados/ranking', [AffiliateController::class, 'ranking'])->name('affiliate.ranking');
+Route::get('/indicacao/{referralCode}', [AffiliateController::class, 'registerWithReferral'])->name('affiliate.register');
+
 // WhatsApp Bot Webhook
-Route::post('/whatsapp/webhook', [App\Http\Controllers\WhatsAppBotController::class, 'webhook']);
+

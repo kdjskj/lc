@@ -21,8 +21,7 @@ class Settings extends Model
         'loyalty_program_enabled',
         'cover_image',
         'profile_image',
-        'opening_time',
-        'closing_time',
+
         'twilio_sid',
         'twilio_auth_token',
         'twilio_whatsapp_number',
@@ -37,16 +36,18 @@ class Settings extends Model
         'site_colors',
         'favicon',
         'og_image',
+        'loyalty_messages',
     ];
 
     protected $casts = [
         'show_opening_hours_warning' => 'boolean',
         'whatsapp_bot_enabled' => 'boolean',
         'loyalty_program_enabled' => 'boolean',
-        'opening_time' => 'datetime',
-        'closing_time' => 'datetime',
+
         'offensive_words' => 'array',
         'new_order_sound_enabled' => 'boolean',
+        'site_colors' => 'array',
+        'business_hours' => 'array',
     ];
 }
 

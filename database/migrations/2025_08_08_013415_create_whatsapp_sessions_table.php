@@ -11,12 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('whatsapp_sessions', function (Blueprint $table) {
-            $table->id();
-            $table->string("session_name")->unique();
-            $table->longText("session_data")->nullable();
-            $table->timestamps();
-        });
+        if (!Schema::hasTable("whatsapp_sessions")) {
+            Schema::create("whatsapp_sessions", function (Blueprint $table) {
+                $table->id();
+                $table->string("session_id")->unique();
+                $table->text("session_data");
+                $table->timestamps();
+            });
+        }
     }
 
     /**

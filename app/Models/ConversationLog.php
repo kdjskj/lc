@@ -9,11 +9,12 @@ class ConversationLog extends Model
 {
     use HasFactory;
 
+    protected $table = 'conversation_logs';
+
     protected $fillable = [
-        'phone_number',
+        'whatsapp_number',
         'message',
-        'response',
-        'type',
+        'sender',
     ];
 }
 

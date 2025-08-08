@@ -1,0 +1,26 @@
+nohup: ignoring input
+
+   ParseError 
+
+  syntax error, unexpected token ";", expecting "]"
+
+  at app/Filament/Resources/SettingsResource.php:153
+    149▕                             ->directory("sounds")
+    150▕                             ->visible(fn (Forms\Get $get) => $get("new_order_sound_enabled")),
+    151▕                     ])
+    152▕                     ->columns(3)
+  ➜ 153▕             ]);
+    154▕     }
+    155▕ 
+    156▕     public static function table(Table $table): Table
+    157▕     {
+
+      [2m+1 vendor frames [22m
+
+  2   [internal]:0
+      Composer\Autoload\ClassLoader::loadClass()
+      [2m+2 vendor frames [22m
+
+  5   app/Providers/Filament/AdminPanelProvider.php:33
+      Filament\Panel::discoverResources()
+

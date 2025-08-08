@@ -49,12 +49,7 @@ class SettingsResource extends Resource
                             ->label("Imagem de Perfil")
                             ->image()
                             ->directory("settings"),
-                        Forms\Components\TimePicker::make("opening_time")
-                            ->label("Horário de Abertura")
-                            ->required(),
-                        Forms\Components\TimePicker::make("closing_time")
-                            ->label("Horário de Fechamento")
-                            ->required(),
+
                         Forms\Components\TextInput::make('whatsapp_phone')
                             ->label('Telefone WhatsApp')
                             ->required()
@@ -98,47 +93,78 @@ class SettingsResource extends Resource
                     ->columns(1),
                 Forms\Components\Section::make("Mensagens Automáticas")
                     ->schema([
-                        Forms\Components\Textarea::make('automatic_messages')
-                            ->label('Mensagens Automáticas')
+                        Forms\Components\Textarea::make("automatic_messages")
+                            ->label("Mensagens Automáticas")
                             ->required()
-                            ->rows(5),
-                    ]),
-                Forms\Components\Section::make('Configurações de Funcionalidades')
+                            ->rows(5)
+                            ->default(json_encode([
+                                'pending' => 'Seu pedido #{{order_id}} está pendente.',
+                                'accepted' => 'Seu pedido #{{order_id}} foi aceito e está sendo preparado.',
+                                'out_for_delivery' => 'Seu pedido #{{order_id}} saiu para entrega!',
+                                'delivered' => 'Seu pedido #{{order_id}} foi entregue. Obrigado!',
+                                'canceled' => 'Seu pedido #{{order_id}} foi cancelado.'
+                            ]))
+                    ])->columns(1),
+                Forms\Components\Section::make("Mensagens de Fidelidade")
                     ->schema([
-                        Forms\Components\Toggle::make('show_opening_hours_warning')
-                            ->label('Exibir Aviso de Horário de Funcionamento')
-                            ->default(true),
-                        Forms\Components\Toggle::make('whatsapp_bot_enabled')
-                            ->label('Bot WhatsApp Ativado')
-                            ->default(true),
-                        Forms\Components\Toggle::make('loyalty_program_enabled')
-                            ->label('Programa de Fidelidade Ativado')
-                            ->default(true),
-                        Forms\Components\Toggle::make('new_order_sound_enabled')
-                            ->label('Ativar Som de Novo Pedido')
-                            ->default(false),
-                        Forms\Components\FileUpload::make('new_order_sound_file')
-                            ->label('Arquivo de Som para Novo Pedido')
-                            ->acceptedFileTypes(['audio/mpeg', 'audio/wav'])
-                            ->directory("sounds")
-                            ->visible(fn (Forms\Get $get) => $get('new_order_sound_enabled')),
+                        Forms\Components\Textarea::make("loyalty_messages_fidelidade_message")
+                            ->label("Mensagem de Fidelidade")
+                            ->rows(5)
+                            ->default("Esse é o seu progresso atual no Plano Fidelidade ⬇️\n✅⭕⭕⭕⭕⭕⭕⭕⭕⭕ = 🎯"),
+                        Forms\Components\Textarea::make("loyalty_messages_fidelidade_example")
+                            ->label("Exemplo de Progresso de Fidelidade")
+                            ->rows(2)
+                            ->default("✅⭕⭕⭕⭕⭕⭕⭕⭕⭕ = 🎯"),
+                    ])
+                    ->columns(1),
+                Forms\Components\Section::make("Cores do Site")
+                    ->schema([
+                        Forms\Components\ColorPicker::make("site_colors.primary")
+                            ->label("Cor Primária")
+                            ->default("#EF4444"),
+                        Forms\Components\ColorPicker::make("site_colors.secondary")
+                            ->label("Cor Secundária")
+                            ->default("#F59E0B"),
+                        Forms\Components\ColorPicker::make("site_colors.accent")
+                            ->label("Cor de Destaque")
+                            ->default("#10B981"),
                     ])
                     ->columns(3),
+                Forms\Components\Section::make("Configurações de Funcionalidades")
+                    ->schema([
+                        Forms\Components\Toggle::make("show_opening_hours_warning")
+                            ->label("Exibir Aviso de Horário de Funcionamento")
+                            ->default(true),
+                        Forms\Components\Toggle::make("whatsapp_bot_enabled")
+                            ->label("Bot WhatsApp Ativado")
+                            ->default(true),
+                        Forms\Components\Toggle::make("loyalty_program_enabled")
+                            ->label("Programa de Fidelidade Ativado")
+                            ->default(true),
+                        Forms\Components\Toggle::make("new_order_sound_enabled")
+                            ->label("Ativar Som de Novo Pedido")
+                            ->default(false),
+                        Forms\Components\FileUpload::make("new_order_sound_file")
+                            ->label("Arquivo de Som para Novo Pedido")
+                            ->acceptedFileTypes(["audio/mpeg", "audio/wav"])
+                            ->directory("sounds")
+                            ->visible(fn (Forms\Get $get) => $get("new_order_sound_enabled"))
+                    ])->columns(3)
             ]);
+
+        return $form;
     }
 
     public static function table(Table $table): Table
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('site_name')
-                    ->label('Nome do Site')
+                Tables\Columns\TextColumn::make("site_name")
+                    ->label("Nome do Site")
                     ->searchable(),
                 Tables\Columns\ImageColumn::make("site_logo")
                     ->label("Logo"),
                 Tables\Columns\ImageColumn::make("cover_image")
-                    ->label("Capa"),
-                Tables\Columns\ImageColumn::make("profile_image")
                     ->label("Perfil"),
                 Tables\Columns\TextColumn::make("whatsapp_phone")
                     ->label("WhatsApp"),

@@ -11,12 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('deliverers', function (Blueprint $table) {
-            $table->id();
-            $table->string("name");
-            $table->string("phone")->nullable();
-            $table->timestamps();
-        });
+        if (!Schema::hasTable("deliverers")) {
+            Schema::create("deliverers", function (Blueprint $table) {
+                $table->id();
+                $table->string("name");
+                $table->string("phone")->nullable();
+                $table->boolean("is_active")->default(true);
+                $table->timestamps();
+            });
+        }
     }
 
     /**

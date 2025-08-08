@@ -11,12 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('neighborhoods', function (Blueprint $table) {
-            $table->id();
-            $table->string("name")->unique();
-            $table->decimal("delivery_fee", 8, 2)->default(0.00);
-            $table->timestamps();
-        });
+        if (!Schema::hasTable("neighborhoods")) {
+            Schema::create("neighborhoods", function (Blueprint $table) {
+                $table->id();
+                $table->string("name");
+                $table->decimal("delivery_fee", 8, 2)->default(0.00);
+                $table->timestamps();
+            });
+        }
     }
 
     /**

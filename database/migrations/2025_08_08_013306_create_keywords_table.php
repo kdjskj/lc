@@ -11,13 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('keywords', function (Blueprint $table) {
-            $table->id();
-            $table->string('keyword')->unique();
-            $table->text('response');
-            $table->string('type')->default('text'); // 'text' or 'ia_prompt'
-            $table->timestamps();
-        });
+        if (!Schema::hasTable("keywords")) {
+            Schema::create("keywords", function (Blueprint $table) {
+                $table->id();
+                $table->string("keyword")->unique();
+                $table->text("response");
+                $table->string("type");
+                $table->timestamps();
+            });
+        }
     }
 
     /**
@@ -28,5 +30,3 @@ return new class extends Migration
         Schema::dropIfExists('keywords');
     }
 };
-
-

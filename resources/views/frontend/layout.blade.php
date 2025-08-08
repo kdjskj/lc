@@ -8,6 +8,19 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
+        :root {
+            --color-primary: {{ $settings->site_colors["primary"] ?? "#EF4444" }};
+            --color-secondary: {{ $settings->site_colors["secondary"] ?? "#F59E0B" }};
+            --color-accent: {{ $settings->site_colors["accent"] ?? "#10B981" }};
+        }
+        .bg-primary { background-color: var(--color-primary); }
+        .text-primary { color: var(--color-primary); }
+        .hover\:bg-primary-dark:hover { background-color: color-mix(in srgb, var(--color-primary) 90%, black); }
+        .bg-secondary { background-color: var(--color-secondary); }
+        .text-secondary { color: var(--color-secondary); }
+        .bg-accent { background-color: var(--color-accent); }
+        .text-accent { color: var(--color-accent); }
+
         .cart-count {
             animation: bounce 0.3s ease-in-out;
         }
@@ -29,7 +42,7 @@
 </head>
 <body class="bg-gray-50 min-h-screen">
     <!-- Header -->
-    <header class="bg-red-600 text-white shadow-lg sticky top-0 z-50">
+    <header class="bg-primary text-white shadow-lg sticky top-0 z-50">
         <div class="container mx-auto px-4 py-3">
             <div class="flex items-center justify-between">
                 <div class="flex items-center space-x-3">
@@ -47,7 +60,7 @@
                     <!-- Carrinho -->
                     <a href="{{ route('cart.index') }}" class="relative">
                         <i class="fas fa-shopping-cart text-xl"></i>
-                        <span id="cart-count" class="absolute -top-2 -right-2 bg-yellow-400 text-red-600 text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center cart-count">
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-secondary text-primary text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center cart-count">
                             {{ session('cart') ? count(session('cart')) : 0 }}
                         </span>
                     </a>
@@ -73,10 +86,19 @@
         <div class="container mx-auto px-4 text-center">
             <div class="mb-4">
                 <h3 class="text-lg font-semibold mb-2">{{ $settings->site_name ?? 'Lanchonete' }}</h3>
-                @if(isset($settings) && $settings->opening_hours)
+                @if(isset($settings) && $settings->business_hours)
                 <p class="text-gray-300">
                     <i class="fas fa-clock mr-2"></i>
-                    {{ $settings->opening_hours }}
+                    @php
+                        $today = strtolower(date('l'));
+                        $businessHoursToday = $settings->business_hours[$today] ?? null;
+                    @endphp
+
+                    @if($businessHoursToday && $businessHoursToday['enabled'])
+                        Aberto hoje das {{ $businessHoursToday['open'] }} às {{ $businessHoursToday['close'] }}
+                    @else
+                        Fechado hoje
+                    @endif
                 </p>
                 @endif
             </div>
@@ -84,7 +106,7 @@
             @if(isset($settings) && $settings->whatsapp_phone)
             <div class="mb-4">
                 <a href="https://wa.me/{{ $settings->whatsapp_phone }}" target="_blank" 
-                   class="inline-flex items-center bg-green-600 hover:bg-green-700 px-6 py-3 rounded-lg transition-colors">
+                   class="inline-flex items-center bg-primary hover:bg-primary-dark px-6 py-3 rounded-lg transition-colors">
                     <i class="fab fa-whatsapp mr-2"></i>
                     Fazer Pedido pelo WhatsApp
                 </a>
@@ -101,8 +123,8 @@
     <div id="cartModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
         <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4 transform transition-all">
             <div class="text-center">
-                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100 mb-4">
-                    <i class="fas fa-check text-green-600 text-xl"></i>
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-accent-light mb-4">
+                    <i class="fas fa-check text-accent text-xl"></i>
                 </div>
                 
                 <h3 class="text-lg font-medium text-gray-900 mb-2">
@@ -120,7 +142,7 @@
                     </button>
                     
                     <button onclick="goToCheckout()" 
-                            class="flex-1 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition-colors">
+                            class="flex-1 bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg transition-colors">
                         Finalizar Pedido
                     </button>
                 </div>
